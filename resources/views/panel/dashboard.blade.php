@@ -34,6 +34,10 @@
                             @csrf
                             <x-secondary-button type="submit">{{ __('Refresh featured products') }}</x-secondary-button>
                         </form>
+                        <form method="POST" action="{{ route('panel.maintenance.check-stock') }}">
+                            @csrf
+                            <x-secondary-button type="submit">{{ __('Check stock') }}</x-secondary-button>
+                        </form>
                     </div>
                 </div>
             @endif

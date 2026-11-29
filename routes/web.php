@@ -53,6 +53,7 @@ Route::middleware([
                 ->group(function () {
                     Route::post('/cancel-stale-orders', [MaintenanceController::class, 'cancelStaleOrders'])->name('cancel-stale-orders');
                     Route::post('/refresh-featured', [MaintenanceController::class, 'refreshFeatured'])->name('refresh-featured');
+                    Route::post('/check-stock', [MaintenanceController::class, 'checkStock'])->name('check-stock');
                 });
         });
 });

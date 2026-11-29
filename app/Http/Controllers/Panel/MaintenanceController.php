@@ -15,6 +15,13 @@ class MaintenanceController extends Controller
         return back()->with('flash.banner', trim(Artisan::output()));
     }
 
+    public function checkStock(): RedirectResponse
+    {
+        Artisan::call('stock:check');
+
+        return back()->with('flash.banner', trim(Artisan::output()));
+    }
+
     public function refreshFeatured(): RedirectResponse
     {
         Artisan::call('catalog:refresh-featured');

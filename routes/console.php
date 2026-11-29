@@ -10,3 +10,4 @@ Artisan::command('inspire', function () {
 
 Schedule::command('orders:cancel-stale')->daily();
 Schedule::command('catalog:refresh-featured')->weekly();
+Schedule::command('stock:check')->dailyAt('08:00');

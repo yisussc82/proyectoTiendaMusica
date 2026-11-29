@@ -3,6 +3,7 @@
 namespace App\Models;
 
 use App\Enums\OrderStatus;
+use App\Events\ProductDiscounted;
 use Illuminate\Database\Eloquent\Attributes\Fillable;
 use Illuminate\Database\Eloquent\Builder;
 use Illuminate\Database\Eloquent\Casts\Attribute;
@@ -21,6 +22,15 @@ use Illuminate\Database\Eloquent\SoftDeletes;
 class Product extends Model
 {
     use HasFactory, SoftDeletes;
+
+    protected static function booted(): void
+    {
+        static::updated(function (Product $product) {
+            if ($product->wasChanged('discount_price') && $product->hasNewDiscount()) {
+                ProductDiscounted::dispatch($product);
+            }
+        });
+    }
 
     protected function casts(): array
     {
@@ -65,6 +75,14 @@ class Product extends Model
         return $this->belongsToMany(User::class)
             ->withPivot('notify_on_discount')
             ->withTimestamps();
+    }
+
+    public function hasNewDiscount(): bool
+    {
+        $before = $this->getOriginal('discount_price');
+        $now = $this->discount_price;
+
+        return $now !== null && ($before === null || (float) $now < (float) $before);
     }
 
     protected function finalPrice(): Attribute

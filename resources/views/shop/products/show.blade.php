@@ -16,6 +16,15 @@
             {{ $product->stock > 0 ? __('In stock') : __('Out of stock') }}
         </p>
 
+        @auth
+            <livewire:wishlist-button :product="$product" />
+        @else
+            <p class="mt-4 text-sm text-gray-600">
+                <a href="{{ route('login') }}" class="text-indigo-600 hover:underline">{{ __('Log in') }}</a>
+                {{ __('to save this product to your wishlist.') }}
+            </p>
+        @endauth
+
         <div class="mt-6 prose max-w-none">{!! $product->description !!}</div>
     </div>
 </x-shop-layout>
