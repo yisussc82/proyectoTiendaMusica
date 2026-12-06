@@ -3,6 +3,7 @@
 use App\Http\Controllers\Account\AddressController;
 use App\Http\Controllers\Account\OrderController as AccountOrderController;
 use App\Http\Controllers\DashboardController;
+use App\Http\Controllers\Panel\CategoryController;
 use App\Http\Controllers\Panel\ClientController;
 use App\Http\Controllers\Panel\MaintenanceController;
 use App\Http\Controllers\Panel\OrderController as PanelOrderController;
@@ -42,6 +43,9 @@ Route::middleware([
                 Route::patch('/orders/{order}/status', [PanelOrderController::class, 'updateStatus'])->name('orders.status');
                 Route::post('/orders/{order}/cancel', [PanelOrderController::class, 'cancel'])->name('orders.cancel');
             });
+
+            Route::get('/categories', [CategoryController::class, 'index'])->name('categories.index');
+            Route::delete('/categories/{category}', [CategoryController::class, 'destroy'])->name('categories.destroy');
 
             Route::get('/clients', [ClientController::class, 'index'])
                 ->middleware('role:admin,support')

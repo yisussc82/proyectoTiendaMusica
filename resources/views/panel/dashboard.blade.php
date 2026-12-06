@@ -16,6 +16,9 @@
                     @can('viewAny', App\Models\Order::class)
                         <a href="{{ route('panel.orders.index') }}" class="text-indigo-600 hover:underline">{{ __('Orders') }}</a>
                     @endcan
+                    @can('viewAny', App\Models\Category::class)
+                        <a href="{{ route('panel.categories.index') }}" class="text-indigo-600 hover:underline">{{ __('Categories') }}</a>
+                    @endcan
                     @can('viewAny', App\Models\Client::class)
                         <a href="{{ route('panel.clients.index') }}" class="text-indigo-600 hover:underline">{{ __('Clients') }}</a>
                     @endcan

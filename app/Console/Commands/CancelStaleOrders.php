@@ -13,13 +13,15 @@ class CancelStaleOrders extends Command
 
     public function handle(OrderStatusService $orderStatus): int
     {
-        $hours = (int) $this->option('hours');
+        $hours = $this->option('hours');
 
-        if ($hours < 1) {
-            $this->error('Las horas deben ser un número mayor que 0.');
+        if (! ctype_digit((string) $hours) || (int) $hours < 1) {
+            $this->error('Las horas deben ser un número entero mayor que 0.');
 
             return self::FAILURE;
         }
+
+        $hours = (int) $hours;
 
         $cancelled = $orderStatus->cancelStale($hours);
 

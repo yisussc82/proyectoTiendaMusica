@@ -43,6 +43,20 @@ it('inCategoryTree incluye los productos de la categoría y de sus subcategoría
         ->and(Product::inCategoryTree($electric)->pluck('id')->all())->toBe([$inChild->id]);
 });
 
+it('inCategoryTree incluye también los productos de las nietas', function () {
+    $root = Category::factory()->create();
+    $child = Category::factory()->create(['parent_id' => $root->id]);
+    $grandchild = Category::factory()->create(['parent_id' => $child->id]);
+    $inRoot = Product::factory()->for($root)->create();
+    $inChild = Product::factory()->for($child)->create();
+    $inGrandchild = Product::factory()->for($grandchild)->create();
+
+    expect(Product::inCategoryTree($root)->pluck('id')->all())
+        ->toEqualCanonicalizing([$inRoot->id, $inChild->id, $inGrandchild->id])
+        ->and(Product::inCategoryTree($child)->pluck('id')->all())
+        ->toEqualCanonicalizing([$inChild->id, $inGrandchild->id]);
+});
+
 it('bestSelling ordena por unidades vendidas e ignora los pedidos cancelados', function () {
     [$top, $second, $onlyCancelled] = Product::factory(3)->create();
     Product::factory()->create();

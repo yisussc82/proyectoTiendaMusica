@@ -121,7 +121,7 @@ class Product extends Model
 
     public function scopeInCategoryTree(Builder $query, Category $category): void
     {
-        $categoryIds = $category->children()->pluck('id')->push($category->id);
+        $categoryIds = $category->descendantIds()->push($category->id);
 
         $query->whereIn('category_id', $categoryIds);
     }

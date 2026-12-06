@@ -14,13 +14,15 @@ class RefreshFeaturedProducts extends Command
 
     public function handle(): int
     {
-        $limit = (int) $this->option('limit');
+        $limit = $this->option('limit');
 
-        if ($limit < 1) {
-            $this->error('El límite debe ser un número mayor que 0.');
+        if (! ctype_digit((string) $limit) || (int) $limit < 1) {
+            $this->error('El límite debe ser un número entero mayor que 0.');
 
             return self::FAILURE;
         }
+
+        $limit = (int) $limit;
 
         $bestSellerIds = Product::active()->bestSelling()->limit($limit)->get()->pluck('id');
 

@@ -46,6 +46,12 @@ it('catalog:refresh-featured mantiene los destacados si todavía no hay ventas',
     expect($featured->fresh()->is_featured)->toBeTrue();
 });
 
+it('catalog:refresh-featured rechaza un límite que no es un entero positivo', function (string $limit) {
+    $this->artisan('catalog:refresh-featured', ['--limit' => $limit])
+        ->expectsOutput('El límite debe ser un número entero mayor que 0.')
+        ->assertFailed();
+})->with(['1abc', '1.5', '0']);
+
 it('products:low-stock lista los productos con poco stock', function () {
     $low = Product::factory()->create(['name' => 'Producto con poco stock', 'stock' => 2]);
     $high = Product::factory()->create(['name' => 'Producto con mucho stock', 'stock' => 40]);
@@ -85,6 +91,16 @@ it('el administrador lanza los comandos desde el panel', function () {
         ->assertSessionHas('flash.banner', 'Pedidos cancelados: 1');
 
     expect($old->fresh()->status)->toBe(OrderStatus::Cancelled);
+});
+
+it('si un comando falla, el panel muestra el error y no un mensaje de éxito', function () {
+    config(['shop.low_stock_threshold' => 'abc']);
+
+    $this->actingAs(userWithRole(Role::ADMIN))
+        ->post(route('panel.maintenance.check-stock'))
+        ->assertRedirect()
+        ->assertSessionHas('flash.banner', 'El umbral debe ser un número entero igual o mayor que 0.')
+        ->assertSessionHas('flash.bannerStyle', 'danger');
 });
 
 it('solo el administrador puede lanzar los comandos desde el panel', function () {

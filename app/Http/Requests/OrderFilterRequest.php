@@ -15,10 +15,23 @@ class OrderFilterRequest extends FormRequest
 
     public function rules(): array
     {
+        $toRules = ['nullable', 'date'];
+
+        if ($this->filled('from')) {
+            $toRules[] = 'after_or_equal:from';
+        }
+
         return [
             'status' => ['nullable', Rule::enum(OrderStatus::class)],
             'from' => ['nullable', 'date'],
-            'to' => ['nullable', 'date', 'after_or_equal:from'],
+            'to' => $toRules,
+        ];
+    }
+
+    public function messages(): array
+    {
+        return [
+            'to.after_or_equal' => 'La fecha «hasta» no puede ser anterior a la fecha «desde».',
         ];
     }
 

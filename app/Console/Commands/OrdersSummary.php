@@ -14,13 +14,15 @@ class OrdersSummary extends Command
 
     public function handle(): int
     {
-        $days = (int) $this->option('days');
+        $days = $this->option('days');
 
-        if ($days < 1) {
-            $this->error('Los días deben ser un número mayor que 0.');
+        if (! ctype_digit((string) $days) || (int) $days < 1) {
+            $this->error('Los días deben ser un número entero mayor que 0.');
 
             return self::FAILURE;
         }
+
+        $days = (int) $days;
 
         $orders = Order::where('created_at', '>=', now()->subDays($days))->get();
 

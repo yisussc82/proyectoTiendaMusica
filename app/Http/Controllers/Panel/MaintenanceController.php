@@ -10,22 +10,30 @@ class MaintenanceController extends Controller
 {
     public function cancelStaleOrders(): RedirectResponse
     {
-        Artisan::call('orders:cancel-stale');
-
-        return back()->with('flash.banner', trim(Artisan::output()));
+        return $this->runCommand('orders:cancel-stale');
     }
 
     public function checkStock(): RedirectResponse
     {
-        Artisan::call('stock:check');
-
-        return back()->with('flash.banner', trim(Artisan::output()));
+        return $this->runCommand('stock:check');
     }
 
     public function refreshFeatured(): RedirectResponse
     {
-        Artisan::call('catalog:refresh-featured');
+        return $this->runCommand('catalog:refresh-featured');
+    }
 
-        return back()->with('flash.banner', trim(Artisan::output()));
+    private function runCommand(string $command): RedirectResponse
+    {
+        $exitCode = Artisan::call($command);
+        $output = trim(Artisan::output());
+
+        if ($exitCode !== 0) {
+            return back()
+                ->with('flash.banner', $output)
+                ->with('flash.bannerStyle', 'danger');
+        }
+
+        return back()->with('flash.banner', $output);
     }
 }
