@@ -24,6 +24,13 @@ class OrderPolicy
         return $user->hasRole(Role::ADMIN, Role::WAREHOUSE);
     }
 
+    public function downloadInvoice(User $user, Order $order): bool
+    {
+        $invoiced = [OrderStatus::Paid, OrderStatus::Preparing, OrderStatus::Shipped, OrderStatus::Delivered];
+
+        return $this->view($user, $order) && in_array($order->status, $invoiced);
+    }
+
     public function cancel(User $user, Order $order): bool
     {
         if (in_array($order->status, [OrderStatus::Shipped, OrderStatus::Delivered, OrderStatus::Cancelled])) {

@@ -28,6 +28,16 @@
                             {{ __('Orders') }}
                         </x-nav-link>
                     @endcan
+                    @can('viewAny', App\Models\Product::class)
+                        <x-nav-link href="{{ route('panel.products.index') }}" :active="request()->routeIs('panel.products.*')">
+                            {{ __('Products') }}
+                        </x-nav-link>
+                    @endcan
+                    @can('viewAny', App\Models\Category::class)
+                        <x-nav-link href="{{ route('panel.categories.index') }}" :active="request()->routeIs('panel.categories.*')">
+                            {{ __('Categories') }}
+                        </x-nav-link>
+                    @endcan
                     @can('viewAny', App\Models\Client::class)
                         <x-nav-link href="{{ route('panel.clients.index') }}" :active="request()->routeIs('panel.clients.*')">
                             {{ __('Clients') }}
@@ -88,6 +98,10 @@
                         </x-dropdown>
                     </div>
                 @endif
+
+                <div class="ms-3">
+                    <livewire:language-switcher key="language-desktop" />
+                </div>
 
                 <!-- Settings Dropdown -->
                 <div class="ms-3 relative">
@@ -173,11 +187,25 @@
                     {{ __('Orders') }}
                 </x-responsive-nav-link>
             @endcan
+            @can('viewAny', App\Models\Product::class)
+                <x-responsive-nav-link href="{{ route('panel.products.index') }}" :active="request()->routeIs('panel.products.*')">
+                    {{ __('Products') }}
+                </x-responsive-nav-link>
+            @endcan
+            @can('viewAny', App\Models\Category::class)
+                <x-responsive-nav-link href="{{ route('panel.categories.index') }}" :active="request()->routeIs('panel.categories.*')">
+                    {{ __('Categories') }}
+                </x-responsive-nav-link>
+            @endcan
             @can('viewAny', App\Models\Client::class)
                 <x-responsive-nav-link href="{{ route('panel.clients.index') }}" :active="request()->routeIs('panel.clients.*')">
                     {{ __('Clients') }}
                 </x-responsive-nav-link>
             @endcan
+        </div>
+
+        <div class="px-4 pb-3">
+            <livewire:language-switcher key="language-mobile" />
         </div>
 
         <!-- Responsive Settings Options -->

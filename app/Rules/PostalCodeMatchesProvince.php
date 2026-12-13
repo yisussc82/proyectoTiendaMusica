@@ -20,7 +20,7 @@ class PostalCodeMatchesProvince implements ValidationRule
         }
 
         if (! str_starts_with((string) $value, $prefix)) {
-            $fail('El :attribute no corresponde a la provincia elegida.');
+            $fail(__('The :attribute does not match the selected province.'));
         }
     }
 }

@@ -16,6 +16,7 @@
                     <a href="{{ route('products.index') }}" class="text-sm text-gray-600 hover:text-gray-900">{{ __('Products') }}</a>
                 </div>
                 <div class="flex items-center gap-4 text-sm">
+                    <livewire:language-switcher />
                     @auth
                         <a href="{{ route('dashboard') }}" class="text-gray-600 hover:text-gray-900">{{ __('My area') }}</a>
                         <form method="POST" action="{{ route('logout') }}">

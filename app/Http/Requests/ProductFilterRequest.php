@@ -32,10 +32,10 @@ class ProductFilterRequest extends FormRequest
     public function attributes(): array
     {
         return [
-            'search' => 'búsqueda',
-            'category' => 'categoría',
-            'on_sale' => 'en oferta',
-            'in_stock' => 'en stock',
+            'search' => __('search'),
+            'category' => __('category'),
+            'on_sale' => __('on sale'),
+            'in_stock' => __('in stock'),
         ];
     }
 }

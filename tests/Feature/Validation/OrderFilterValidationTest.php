@@ -26,6 +26,7 @@ it('tras un error en el filtro se conservan los datos escritos y sale el mensaje
     $filters = ['status' => 'paid', 'from' => '2026-10-20', 'to' => '2026-10-01'];
 
     $this->actingAs(userWithRole(Role::ADMIN))
+        ->withSession(['locale' => 'es'])
         ->from(route('panel.orders.index'))
         ->get(route('panel.orders.index', $filters))
         ->assertRedirect(route('panel.orders.index'))

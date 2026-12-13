@@ -16,7 +16,10 @@ class OrderStatusService
     public function change(Order $order, OrderStatus $newStatus): void
     {
         if (! $order->status->canChangeTo($newStatus)) {
-            throw new LogicException("No se puede pasar un pedido de «{$order->status->value}» a «{$newStatus->value}».");
+            throw new LogicException(__('An order cannot go from :from to :to.', [
+                'from' => $order->status->label(),
+                'to' => $newStatus->label(),
+            ]));
         }
 
         match ($newStatus) {

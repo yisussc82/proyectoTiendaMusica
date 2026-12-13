@@ -22,6 +22,6 @@ class UpdateOrderStatusRequest extends FormRequest
 
     public function attributes(): array
     {
-        return ['status' => 'estado'];
+        return ['status' => __('status')];
     }
 }

@@ -40,12 +40,12 @@ class AddressRequest extends FormRequest
     public function attributes(): array
     {
         return [
-            'address_line_1' => 'dirección',
-            'address_line_2' => 'dirección (línea 2)',
-            'city' => 'ciudad',
-            'province' => 'provincia',
-            'postal_code' => 'código postal',
-            'is_default' => 'dirección predeterminada',
+            'address_line_1' => __('address'),
+            'address_line_2' => __('address (line 2)'),
+            'city' => __('city'),
+            'province' => __('province'),
+            'postal_code' => __('postal code'),
+            'is_default' => __('default address'),
         ];
     }
 }

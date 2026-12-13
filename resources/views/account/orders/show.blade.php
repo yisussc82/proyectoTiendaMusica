@@ -2,12 +2,17 @@
     <x-slot name="header">
         <div class="flex items-center justify-between">
             <h2 class="font-semibold text-xl text-gray-800 leading-tight">{{ __('Order') }} {{ $order->order_number }}</h2>
-            @can('cancel', $order)
-                <form method="POST" action="{{ route('account.orders.cancel', $order) }}">
-                    @csrf
-                    <x-danger-button type="submit">{{ __('Cancel order') }}</x-danger-button>
-                </form>
-            @endcan
+            <div class="flex items-center gap-3">
+                @can('downloadInvoice', $order)
+                    <a href="{{ route('account.orders.invoice', $order) }}" class="inline-flex items-center px-4 py-2 bg-white border border-gray-300 rounded-md font-semibold text-xs text-gray-700 uppercase tracking-widest shadow-sm hover:bg-gray-50">{{ __('Download invoice') }}</a>
+                @endcan
+                @can('cancel', $order)
+                    <form method="POST" action="{{ route('account.orders.cancel', $order) }}">
+                        @csrf
+                        <x-danger-button type="submit">{{ __('Cancel order') }}</x-danger-button>
+                    </form>
+                @endcan
+            </div>
         </div>
     </x-slot>
 

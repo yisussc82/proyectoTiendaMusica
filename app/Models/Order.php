@@ -86,14 +86,14 @@ class Order extends Model
             $order = self::lockForUpdate()->findOrFail($this->id);
 
             if ($order->status !== OrderStatus::Pending) {
-                throw new LogicException('Solo se puede confirmar un pedido pendiente.');
+                throw new LogicException(__('Only a pending order can be confirmed.'));
             }
 
             foreach ($order->items as $item) {
                 $product = Product::lockForUpdate()->findOrFail($item->product_id);
 
                 if ($product->stock < $item->quantity) {
-                    throw new LogicException("No hay stock suficiente de {$product->name}.");
+                    throw new LogicException(__('There is not enough stock of :product.', ['product' => $product->name]));
                 }
 
                 $product->decrement('stock', $item->quantity);
@@ -115,7 +115,7 @@ class Order extends Model
             }
 
             if (in_array($order->status, [OrderStatus::Shipped, OrderStatus::Delivered])) {
-                throw new LogicException('No se puede cancelar un pedido ya enviado.');
+                throw new LogicException(__('An order that has already been shipped cannot be cancelled.'));
             }
 
             if ($order->status !== OrderStatus::Pending) {

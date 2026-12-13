@@ -7,6 +7,8 @@ use App\Http\Controllers\Panel\CategoryController;
 use App\Http\Controllers\Panel\ClientController;
 use App\Http\Controllers\Panel\MaintenanceController;
 use App\Http\Controllers\Panel\OrderController as PanelOrderController;
+use App\Http\Controllers\Panel\ProductController;
+use App\Http\Controllers\Panel\ReportController;
 use App\Http\Controllers\Shop\CatalogController;
 use Illuminate\Support\Facades\Route;
 
@@ -29,6 +31,7 @@ Route::middleware([
             Route::resource('addresses', AddressController::class)->except('show');
             Route::get('/orders', [AccountOrderController::class, 'index'])->name('orders.index');
             Route::get('/orders/{order}', [AccountOrderController::class, 'show'])->name('orders.show');
+            Route::get('/orders/{order}/invoice', [AccountOrderController::class, 'invoice'])->name('orders.invoice');
             Route::post('/orders/{order}/cancel', [AccountOrderController::class, 'cancel'])->name('orders.cancel');
         });
 
@@ -45,7 +48,8 @@ Route::middleware([
             });
 
             Route::get('/categories', [CategoryController::class, 'index'])->name('categories.index');
-            Route::delete('/categories/{category}', [CategoryController::class, 'destroy'])->name('categories.destroy');
+            Route::get('/products', [ProductController::class, 'index'])->name('products.index');
+            Route::get('/reports/sales', [ReportController::class, 'sales'])->name('reports.sales');
 
             Route::get('/clients', [ClientController::class, 'index'])
                 ->middleware('role:admin,support')

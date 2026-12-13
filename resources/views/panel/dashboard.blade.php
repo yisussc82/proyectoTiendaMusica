@@ -19,11 +19,27 @@
                     @can('viewAny', App\Models\Category::class)
                         <a href="{{ route('panel.categories.index') }}" class="text-indigo-600 hover:underline">{{ __('Categories') }}</a>
                     @endcan
+                    @can('viewAny', App\Models\Product::class)
+                        <a href="{{ route('panel.products.index') }}" class="text-indigo-600 hover:underline">{{ __('Products') }}</a>
+                    @endcan
                     @can('viewAny', App\Models\Client::class)
                         <a href="{{ route('panel.clients.index') }}" class="text-indigo-600 hover:underline">{{ __('Clients') }}</a>
                     @endcan
                 </div>
             </div>
+
+            @can('viewSalesReport')
+                <div class="bg-white shadow-xl sm:rounded-lg p-6">
+                    <h3 class="font-semibold text-gray-800">{{ __('Sales report (PDF)') }}</h3>
+                    <form method="GET" action="{{ route('panel.reports.sales') }}" class="mt-4 grid gap-4 sm:grid-cols-3 items-start">
+                        <x-form.date name="from" :label="__('From')" :value="now()->startOfMonth()->format('Y-m-d')" required />
+                        <x-form.date name="to" :label="__('To')" :value="now()->format('Y-m-d')" required />
+                        <div class="sm:mt-6">
+                            <x-button>{{ __('Download PDF') }}</x-button>
+                        </div>
+                    </form>
+                </div>
+            @endcan
 
             @if (auth()->user()->hasRole(App\Models\Role::ADMIN))
                 <div class="bg-white shadow-xl sm:rounded-lg p-6">

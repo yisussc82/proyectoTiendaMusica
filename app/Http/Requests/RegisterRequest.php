@@ -25,10 +25,10 @@ class RegisterRequest extends FormRequest
     public function attributes(): array
     {
         return [
-            'first_name' => 'nombre',
-            'last_name' => 'apellidos',
-            'email' => 'email',
-            'password' => 'contraseña',
+            'first_name' => __('first name'),
+            'last_name' => __('last name'),
+            'email' => __('email'),
+            'password' => __('password'),
         ];
     }
 }

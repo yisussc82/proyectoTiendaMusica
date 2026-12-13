@@ -31,16 +31,16 @@ class OrderFilterRequest extends FormRequest
     public function messages(): array
     {
         return [
-            'to.after_or_equal' => 'La fecha «hasta» no puede ser anterior a la fecha «desde».',
+            'to.after_or_equal' => __('The "to" date cannot be earlier than the "from" date.'),
         ];
     }
 
     public function attributes(): array
     {
         return [
-            'status' => 'estado',
-            'from' => 'desde',
-            'to' => 'hasta',
+            'status' => __('status'),
+            'from' => __('"from" date'),
+            'to' => __('"to" date'),
         ];
     }
 }
